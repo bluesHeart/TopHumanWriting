@@ -1,0 +1,72 @@
+% ============================================================
+% 中英文摘要（草稿版：先立骨，数字与结论随各章推进更新）
+% ============================================================
+\chapter*{摘\quad 要}
+\addcontentsline{toc}{chapter}{摘要}
+
+中国商品期货市场以活跃的日内交易、独特的交易制度（T+0、涨跌停板、阶梯保证金、夜盘）和高频数据的
+可得性，为量化策略研究提供了理想的实验场。围绕"价格路径信息与 CTA 策略"这一共同主题，本文完成
+三项相互独立的研究，分别对应量化投资研究的风险预测、信号挖掘与组合构建三个环节。
+
+研究一（第3章）考察日内价格路径的\textbf{形状}是否包含已实现方差水平之外的波动率预测信息。本文将
+44个商品期货品种2013--2024年的一分钟价格路径编码为窗口内标准化的价格图像，用卷积神经网络提取
+路径形状特征并与HAR成分结合。样本外（2021--2024）结果显示，图像增强的HAR组合预测在22个交易日
+视界上将均方误差较HAR-RV降低32.47\%，QLIKE降低28.51\%，优势对HAR-L、HAR-RS等更强基准以及
+换月、合约匹配等稳健性检验保持稳定；纯图像预测劣于HAR，说明路径形状信息是波动率持续性信息的
+\textbf{补充}而非替代。
+
+研究二（第4章）考察价格路径形状是否包含传统 CTA 趋势信号之外的\textbf{方向性}预测信息。本文以
+未来收益方向为标签重新训练卷积网络，将图像信号与时序动量、均线、通道突破、截面动量等完整
+CTA 信号族在统一回测协议下赛马，检验图像信号的增量预测力、与传统信号的相关结构及净费率下的
+策略价值，并借助可解释性工具与经典技术形态识别方法对照，回答"机器发现的形态是否超出技术分析
+传统"。\todo{核心结论待实证}
+
+研究三（第5章）考察\textbf{波动率管理}能否改进中国商品期货 CTA 组合的净费率绩效。针对美股市场
+"交易成本吞噬波动率管理收益"的既有结论，本文指出期货市场的保证金杠杆与 T+0 制度使该结论的
+成本机制未必成立，并在时序动量、截面动量、基差等标准策略上系统核算波动率目标规则的毛/净绩效、
+崩溃防护价值、预测器精细度的边际贡献与策略容量。\todo{核心结论待实证}
+
+\textbf{关键词：}中国商品期货；CTA策略；价格图像；卷积神经网络；已实现波动率；趋势信号；
+波动率管理；交易成本；策略容量
+
+\chapter*{ABSTRACT}
+\addcontentsline{toc}{chapter}{ABSTRACT}
+
+Chinese commodity futures markets combine active intraday trading, distinctive
+institutions (T+0 trading, price limits, tiered margins, and night sessions), and
+readily available high-frequency data, offering an ideal laboratory for research
+on quantitative trading. Under the common theme of \emph{price-path information
+and CTA strategies}, this dissertation presents three self-contained studies
+corresponding to the three building blocks of quantitative research: risk
+forecasting, signal discovery, and portfolio construction.
+
+Study 1 (Chapter 3) asks whether the \textbf{shape} of the intraday price path
+carries volatility forecast information beyond the level of recent realized
+variance. Converting one-minute price paths of 44 commodity futures (2013--2024)
+into window-normalized price images and combining convolutional path-shape
+features with HAR components, the image-augmented forecasts reduce out-of-sample
+(2021--2024) mean squared error by 32.47\% and QLIKE by 28.51\% at the 22-day
+horizon relative to HAR-RV, with gains robust to stronger benchmarks and to
+rollover and contract-matching checks. Image-only forecasts underperform HAR,
+indicating that path shape complements rather than replaces volatility
+persistence.
+
+Study 2 (Chapter 4) asks whether path shape carries \textbf{directional}
+information beyond the traditional CTA toolkit. Retraining the network on future
+return directions, it races image signals against time-series momentum, moving
+averages, channel breakouts, and cross-sectional momentum under a unified
+backtesting protocol, and uses interpretability tools and classical
+pattern-recognition methods to ask whether the machine rediscovers or goes beyond
+technical analysis. \todo{results pending}
+
+Study 3 (Chapter 5) asks whether \textbf{volatility management} improves the
+net-of-cost performance of CTA portfolios in Chinese commodity futures. Margin
+trading and T+0 rules fundamentally alter the cost mechanism behind the
+``transaction costs erode volatility management'' conclusion documented for US
+equities; the chapter provides systematic net-of-fee accounting, crash-protection
+evaluation, marginal value of forecaster sophistication, and capacity estimates.
+\todo{results pending}
+
+\textbf{Key words:} Chinese commodity futures; CTA strategies; price images;
+convolutional neural networks; realized volatility; trend signals;
+volatility-managed portfolios; transaction costs; strategy capacity

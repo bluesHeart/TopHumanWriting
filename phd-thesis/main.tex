@@ -1,0 +1,68 @@
+% !TeX program = xelatex
+% ============================================================
+% 博士学位论文骨架（内容写作版）
+% 《日内信息、波动率与可实施性——来自中国期货市场的研究》
+% Intraday Information, Volatility, and Implementability:
+% Essays on Chinese Futures Markets
+%
+% 说明：
+% 1. 本文件为自包含 ctexbook 骨架，用于内容写作阶段，xelatex 编译。
+% 2. 正式排版阶段请迁移到同济大学硕博士模板：
+%    https://github.com/marquistj13/TongjiThesis
+%    章节文件（chapters/*.tex）设计为可直接 \include 进该模板。
+% ============================================================
+\documentclass[zihao=-4, scheme=chinese, oneside]{ctexbook}
+
+\usepackage[a4paper, top=3.0cm, bottom=2.5cm, left=3.0cm, right=2.5cm]{geometry}
+\usepackage{amsmath, amssymb, bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[colorlinks=true, linkcolor=black, citecolor=blue, urlcolor=blue]{hyperref}
+\usepackage{natbib}   % 正式版切换为 biblatex-gb7714-2015
+\usepackage{setspace}
+\onehalfspacing
+
+% ---------- 常用命令 ----------
+\newcommand{\RV}{\mathrm{RV}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\todo}[1]{\textcolor{red}{【待补：#1】}}
+\usepackage{xcolor}
+
+\title{日内信息、波动率与可实施性\\——来自中国期货市场的研究}
+\author{（作者姓名）\\ 同济大学经济与管理学院}
+\date{\today}
+
+\begin{document}
+
+% ---------- 封面（正式版由模板 cls 生成，此处占位） ----------
+\maketitle
+
+% ---------- 摘要 ----------
+\frontmatter
+\include{chapters/abstract}
+
+\tableofcontents
+
+% ---------- 正文 ----------
+\mainmatter
+\include{chapters/ch1-introduction}
+\include{chapters/ch2-literature-institutions}
+\include{chapters/ch3-price-images}
+\include{chapters/ch4-trend-signals}
+\include{chapters/ch5-vol-managed}
+\include{chapters/ch6-conclusion}
+
+% ---------- 参考文献 ----------
+\backmatter
+\bibliographystyle{apalike}
+\bibliography{references}
+
+% ---------- 附录占位 ----------
+% \appendix
+% \include{chapters/appendix-a-data}
+% \include{chapters/appendix-b-robustness}
+
+\end{document}
